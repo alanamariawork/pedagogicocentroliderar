@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { MesDoPlano } from './paginas/LinhaDoTempo'
-import { ChevronDown, Gem, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Search, X } from 'lucide-react'
+import { ChevronDown, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Search, X } from 'lucide-react'
 import { cx } from '../lib/format'
+import { Marca } from '../components/Marca'
 import { useDados, type Reg } from '../lib/api'
 import { useSessao } from '../state/Sessao'
 import { SECOES_ALUNA, nomePaginaAluna, type ItemMenuAluna } from './menu'
@@ -76,13 +77,13 @@ export function PortalAluna() {
       <a href="#conteudo" onClick={(e) => (e.preventDefault(), document.getElementById('conteudo')?.focus())} className="sr-only z-50 rounded bg-surface px-3 py-2 focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
         Pular para o conteúdo
       </a>
-      <div className="flex min-h-screen bg-canvas">
+      <div className="flex min-h-screen bg-surface-muted">
         <aside className={cx('hidden shrink-0 transition-[width] duration-200 motion-reduce:transition-none lg:block', recolhido ? 'w-16' : 'w-64')}>
           <div className="sticky top-0 h-screen">{painel(recolhido)}</div>
         </aside>
         {gaveta && (
           <div className="fixed inset-0 z-40 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
-            <div className="absolute inset-0 bg-gray-900/40" onClick={() => setGaveta(false)} aria-hidden />
+            <div className="absolute inset-0 bg-ink/40" onClick={() => setGaveta(false)} aria-hidden />
             <div className="absolute inset-y-0 left-0 w-72 max-w-[85%]">
               {painel(false)}
               <button type="button" className="absolute top-4 right-3 rounded p-1.5 text-sidebar-ink hover:bg-white/10" onClick={() => setGaveta(false)} aria-label="Fechar menu">
@@ -106,7 +107,7 @@ export function PortalAluna() {
               >
                 {recolhido ? <PanelLeftOpen className="size-5" aria-hidden /> : <PanelLeftClose className="size-5" aria-hidden />}
               </button>
-              <h1 ref={tituloRef} tabIndex={-1} className="min-w-0 flex-1 truncate font-display text-lg font-semibold text-ink outline-none sm:text-xl">
+              <h1 ref={tituloRef} tabIndex={-1} className="min-w-0 flex-1 truncate font-display text-xl font-semibold text-ink outline-none sm:text-2xl">
                 {nomePaginaAluna(rota.pagina)}
               </h1>
               <button
@@ -118,7 +119,7 @@ export function PortalAluna() {
               >
                 <Search className="size-4" aria-hidden />
                 <span className="hidden flex-1 text-left sm:inline">Buscar…</span>
-                <kbd className="hidden rounded border border-line px-1.5 text-[11px] sm:inline">{atalhoBusca()}</kbd>
+                <kbd className="hidden rounded border border-line px-1.5 text-2xs sm:inline">{atalhoBusca()}</kbd>
               </button>
               <Sino naoLidas={menu.dados?.nao_lidas ?? 0} onLidas={menu.recarregar} />
             </div>
@@ -136,16 +137,8 @@ export function PortalAluna() {
 function MenuLateral({ rota, tipos, estreito, nome, onSair }: { rota: RotaAluna; tipos: Reg[]; estreito: boolean; nome: string; onSair: () => void }) {
   return (
     <div className="flex h-full flex-col bg-sidebar text-sidebar-ink">
-      <div className={cx('flex items-center gap-2.5 pt-5 pb-4', estreito ? 'justify-center px-2' : 'px-5')}>
-        <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-full border border-gold-line/50 text-gold-line">
-          <Gem className="size-4.5" aria-hidden />
-        </span>
-        {!estreito && (
-          <div className="leading-tight">
-            <p className="font-display text-[15px] font-semibold text-white">Diamante Business</p>
-            <p className="text-[11px] tracking-wide text-sidebar-muted">Minha jornada</p>
-          </div>
-        )}
+      <div className={cx('pt-5 pb-4', estreito ? 'px-2' : 'px-5')}>
+        <Marca claro compacta={estreito} sub="Diamante Business" />
       </div>
       <nav aria-label="Menu da aluna" className={cx('flex-1 overflow-y-auto pb-4', estreito ? 'px-2' : 'px-3')}>
         {SECOES_ALUNA.map((s) => (
@@ -153,7 +146,7 @@ function MenuLateral({ rota, tipos, estreito, nome, onSair }: { rota: RotaAluna;
             {estreito ? (
               <hr className="mx-2 mb-2 border-white/10" />
             ) : (
-              <p className="px-3 pb-1 text-[11px] font-medium tracking-wider text-sidebar-muted/80 uppercase">{s.titulo}</p>
+              <p className="px-3 pb-1 text-2xs font-medium tracking-wider text-sidebar-muted/80 uppercase">{s.titulo}</p>
             )}
             <ul className="space-y-0.5">
               {s.itens.map((m) => (
@@ -183,7 +176,7 @@ const classeItem = (atual: boolean, estreito: boolean) =>
   cx(
     'flex items-center gap-3 rounded-[var(--radius-control)] py-2 text-sm transition-colors',
     estreito ? 'justify-center px-2' : 'px-3',
-    atual ? 'bg-sidebar-active font-medium text-white shadow-[inset_3px_0_0_0_var(--color-gold-line)]' : 'text-sidebar-muted hover:bg-white/5 hover:text-sidebar-ink',
+    atual ? 'bg-sidebar-active font-medium text-white shadow-[inset_3px_0_0_0_var(--color-gold-strong)]' : 'text-sidebar-muted hover:bg-white/5 hover:text-sidebar-ink',
   )
 
 function ItemMenu({ item, rota, tipos, estreito }: { item: ItemMenuAluna; rota: RotaAluna; tipos: Reg[]; estreito: boolean }) {

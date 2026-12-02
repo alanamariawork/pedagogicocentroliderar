@@ -89,7 +89,7 @@ export function Dialog({
   return createPortal(
     <div className="fixed inset-0 z-50">
       <div
-        className="absolute inset-0 bg-gray-900/40"
+        className="absolute inset-0 bg-ink/40"
         aria-hidden="true"
         onClick={() => !bloqueado && onFechar()}
       />
@@ -111,7 +111,7 @@ export function Dialog({
       >
         <div className="flex items-start justify-between gap-4 border-b border-line px-5 py-4">
           <div>
-            <h2 id={tituloId} className="font-display text-lg font-semibold text-ink">
+            <h2 id={tituloId} className="text-lg font-semibold text-ink">
               {titulo}
             </h2>
             {descricao && (

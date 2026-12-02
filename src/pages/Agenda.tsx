@@ -148,7 +148,7 @@ export function Agenda() {
         Verde: disponibilidade cadastrada. Vinho: horário reservado por um encontro. Um mesmo horário nunca pode ser reservado duas vezes para a mesma profissional. Cada encontro agendado vai para o Google Agenda da mentora (com link do Google Meet) quando a integração está configurada; a disponibilidade continua sendo cadastrada aqui.
       </p>
 
-      <h2 className="font-display pt-2 text-lg font-semibold">Capacidade de {nomeDoMes(mes)}</h2>
+      <h2 className="pt-2 text-lg font-semibold">Capacidade de {nomeDoMes(mes)}</h2>
       {cap.erro ? <EstadoErro mensagem={cap.erro} onTentar={cap.recarregar} /> : !cap.dados ? <Carregando /> : <Capacidade capacidade={cap.dados} />}
 
       {novo && (

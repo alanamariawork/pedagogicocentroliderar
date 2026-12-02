@@ -38,7 +38,7 @@ export function SeletorMes({ mes, onChange }: { mes: string; onChange: (m: strin
       <button type="button" className="btn-secondary p-2" onClick={() => onChange(mudarMes(mes, 1))} aria-label="Próximo mês">
         <ChevronRight className="size-4" aria-hidden />
       </button>
-      <span className="ml-2 hidden font-display text-base text-ink sm:inline">{nomeDoMes(mes)}</span>
+      <span className="ml-2 hidden text-base text-ink sm:inline">{nomeDoMes(mes)}</span>
     </div>
   )
 }

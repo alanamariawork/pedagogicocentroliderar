@@ -125,7 +125,7 @@ function Cartao({ titulo, valor, detalhe, aviso, tom }: { titulo: string; valor:
   return (
     <div className="card p-4">
       <p className="eyebrow">{titulo}</p>
-      <p className={cx('mt-1 font-display text-2xl font-semibold', tom === 'perigo' ? 'text-danger' : 'text-brand-700')}>{valor}</p>
+      <p className={cx('mt-1 text-2xl font-semibold', tom === 'perigo' ? 'text-danger' : 'text-brand-700')}>{valor}</p>
       <p className="text-xs text-ink-muted">{detalhe}</p>
       {!!aviso && <p className="mt-1 text-xs font-medium text-warning">{aviso} sem duração: fora da soma de horas</p>}
     </div>
@@ -137,7 +137,7 @@ export function Capacidade({ capacidade }: { capacidade: Reg }) {
   return (
     <details className="card group" open>
       <summary className="flex cursor-pointer items-center justify-between gap-2 px-4 py-3">
-        <span className="font-display text-base font-semibold">Horas por profissional</span>
+        <span className="text-base font-semibold">Horas por profissional</span>
         <span className="text-xs text-ink-muted group-open:hidden">Mostrar</span>
       </summary>
       <p className="border-t border-line px-4 py-1.5 text-xs text-ink-muted sm:hidden">Deslize a tabela para o lado para ver todas as colunas.</p>

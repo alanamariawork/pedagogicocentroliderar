@@ -169,7 +169,7 @@ export function DialogMatricula({ pessoa, anterior, onFechar, onConcluir }: { pe
     >
       {!pessoa && (
         <fieldset className="grid gap-4 sm:grid-cols-3">
-          <legend className="mb-2 font-display text-base font-semibold">Pessoa</legend>
+          <legend className="mb-2 text-base font-semibold">Pessoa</legend>
           <div className="sm:col-span-3">
             <BuscaClientes escolhido={vinculo} onEscolher={setVinculo} />
           </div>
@@ -190,7 +190,7 @@ export function DialogMatricula({ pessoa, anterior, onFechar, onConcluir }: { pe
         </fieldset>
       )}
       <fieldset className="grid gap-4 sm:grid-cols-2">
-        <legend className="mb-2 font-display text-base font-semibold">Matrícula</legend>
+        <legend className="mb-2 text-base font-semibold">Matrícula</legend>
         <Campo rotulo="Programa">
           {(p) => (
             <select {...p} className="field-control" value={valores.programa_id} onChange={campo('programa_id')}>
@@ -262,7 +262,7 @@ export function DialogMatricula({ pessoa, anterior, onFechar, onConcluir }: { pe
         )}
       </fieldset>
       <fieldset className="space-y-3">
-        <legend className="mb-2 font-display text-base font-semibold">Entregáveis</legend>
+        <legend className="mb-2 text-base font-semibold">Entregáveis</legend>
         <Campo rotulo="Aplicar modelo de pacote" dica="Os itens do modelo são COPIADOS para esta matrícula. Mudanças futuras no modelo não alteram esta matrícula.">
           {(p) => (
             <select {...p} className="field-control" value={valores.pacote_id} onChange={campo('pacote_id')}>

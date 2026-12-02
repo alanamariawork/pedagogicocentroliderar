@@ -40,7 +40,7 @@ export function Trilhas() {
     <div className="space-y-4">
       <section className="card p-4">
         <p className="text-xs font-medium text-ink-muted">Minha trilha</p>
-        <h2 className="font-display text-xl font-semibold text-ink">{jornada.trilha_nome ?? 'Trilha'}</h2>
+        <h2 className="text-xl font-semibold text-ink">{jornada.trilha_nome ?? 'Trilha'}</h2>
         <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
           {atual ? (
             <>

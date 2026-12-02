@@ -53,15 +53,15 @@ export function Entregaveis({ m, recarregar }: { m: Reg; recarregar: () => void 
                   </div>
                   <div className="flex gap-4 text-center text-sm">
                     <div>
-                      <p className="font-display text-xl font-semibold">{i.contratada}</p>
+                      <p className="text-xl font-semibold">{i.contratada}</p>
                       <p className="text-xs text-ink-muted">contratada(s)</p>
                     </div>
                     <div>
-                      <p className="font-display text-xl font-semibold text-success">{i.realizadas}</p>
+                      <p className="text-xl font-semibold text-success">{i.realizadas}</p>
                       <p className="text-xs text-ink-muted">realizada(s)</p>
                     </div>
                     <div>
-                      <p className={cx('font-display text-xl font-semibold', i.restantes > 0 && 'text-brand-700')}>{i.restantes}</p>
+                      <p className={cx('text-xl font-semibold', i.restantes > 0 && 'text-brand-700')}>{i.restantes}</p>
                       <p className="text-xs text-ink-muted">restante(s)</p>
                     </div>
                   </div>

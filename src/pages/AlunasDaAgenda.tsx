@@ -67,7 +67,7 @@ export function AlunasDaAgenda() {
               <li key={a.matricula.id} className="card flex flex-col p-4">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <a href={href({ pagina: 'ficha', id: a.pessoa_id })} className="font-display text-lg font-semibold text-ink hover:text-brand-700">
+                    <a href={href({ pagina: 'ficha', id: a.pessoa_id })} className="text-lg font-semibold text-ink hover:text-brand-700">
                       <IdAluna codigo={a.pessoa_codigo} />
                       {a.pessoa_nome}
                     </a>

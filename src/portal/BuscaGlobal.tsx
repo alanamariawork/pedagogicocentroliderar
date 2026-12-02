@@ -102,7 +102,7 @@ export function BuscaGlobal({ aberta, onFechar, tipos }: { aberta: boolean; onFe
   const icone = { Páginas: Search, Jornada: Route, Encontros: CalendarDays }
   return createPortal(
     <div className="fixed inset-0 z-50 flex items-start justify-center p-4 pt-[10vh]" onKeyDown={teclas}>
-      <div className="absolute inset-0 bg-gray-900/40" onClick={onFechar} aria-hidden />
+      <div className="absolute inset-0 bg-ink/40" onClick={onFechar} aria-hidden />
       <div role="dialog" aria-modal="true" aria-label="Buscar no portal" className="relative w-full max-w-xl overflow-hidden rounded-[var(--radius-card)] bg-surface shadow-xl">
         <div className="flex items-center gap-2 border-b border-line px-3">
           <Search className="size-4 text-ink-muted" aria-hidden />
@@ -118,7 +118,7 @@ export function BuscaGlobal({ aberta, onFechar, tipos }: { aberta: boolean; onFe
             aria-activedescendant={resultados[indice] ? `busca-${resultados[indice].chave}` : undefined}
             aria-label="Buscar"
           />
-          <kbd className="rounded border border-line px-1.5 text-[11px] text-ink-muted">Esc</kbd>
+          <kbd className="rounded border border-line px-1.5 text-2xs text-ink-muted">Esc</kbd>
         </div>
         <ul id="resultados-busca" role="listbox" className="max-h-[60vh] overflow-y-auto p-1.5">
           {resultados.length === 0 ? (

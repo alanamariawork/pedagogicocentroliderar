@@ -41,7 +41,7 @@ function Conteudo({ dados, recarregar, secao, tipoId, etapaId }: { dados: Reg; r
   if (!dados.matricula)
     return (
       <section className="card p-5">
-        <h1 className="font-display text-2xl font-semibold">Olá, {primeiroNome}!</h1>
+        <h1 className="font-display text-3xl font-medium italic text-balance">Olá, {primeiroNome}!</h1>
         <p className="mt-2 text-sm text-ink-soft">Ainda não há uma matrícula ativa vinculada ao seu acesso. Se isso parecer errado, fale com a equipe.</p>
       </section>
     )
@@ -168,7 +168,7 @@ function Conteudo({ dados, recarregar, secao, tipoId, etapaId }: { dados: Reg; r
       <Progresso etapas={etapas} />
 
       <section className="card p-4">
-        <h2 className="font-display text-lg font-semibold">Minha trilha</h2>
+        <h2 className="text-lg font-semibold">Minha trilha</h2>
         {!jornada ? (
           <p className="mt-2 text-sm text-ink-muted">Sua jornada ainda está sendo preparada pela equipe pedagógica.</p>
         ) : etapas.length === 0 ? (
@@ -208,7 +208,7 @@ function Conteudo({ dados, recarregar, secao, tipoId, etapaId }: { dados: Reg; r
 
       {secao === 'mentorias' && (
       <section className="card p-4">
-        <h2 className="font-display flex items-center gap-2 text-lg font-semibold">
+        <h2 className="flex items-center gap-2 text-lg font-semibold">
           <CalendarDays className="size-5 text-gold" aria-hidden /> Meus encontros
         </h2>
         <p className="text-xs text-ink-muted">Pendências de atividades nunca bloqueiam encontros contratados.</p>
@@ -276,7 +276,7 @@ export function Ajuda({ texto }: { texto: string }) {
     <div className="mt-2 flex gap-3">
       <LifeBuoy className="mt-0.5 size-5 shrink-0 text-gold" aria-hidden />
       <div>
-        <h2 className="font-display text-base font-semibold">Precisa de ajuda?</h2>
+        <h2 className="text-base font-semibold">Precisa de ajuda?</h2>
         <p className="text-sm whitespace-pre-line text-ink-soft">{texto}</p>
       </div>
     </div>
@@ -332,14 +332,14 @@ function Progresso({ etapas }: { etapas: Reg[] }) {
   return (
     <section className="card p-4" aria-labelledby="titulo-progresso">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 id="titulo-progresso" className="font-display text-lg font-semibold">
+        <h2 id="titulo-progresso" className="text-lg font-semibold">
           Quanto já concluí
         </h2>
         <p className="text-sm text-ink-muted">
           {concluidas} de {etapas.length} etapa(s) concluída(s)
         </p>
       </div>
-      <p className="font-display mt-1 text-4xl font-semibold text-brand-700 tabular-nums">
+      <p className="mt-1 text-4xl font-semibold text-brand-700 tabular-nums">
         {pct}%<span className="ml-2 align-middle font-sans text-sm font-normal text-ink-muted">da trilha</span>
       </p>
       <div className="mt-3 flex gap-0.5" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={`${pct}% da trilha concluída`}>
@@ -379,7 +379,7 @@ function Crescimento({ conquistas, inicio }: { conquistas: Reg[]; inicio: string
 
   return (
     <section className="card p-4" aria-labelledby="titulo-crescimento">
-      <h2 id="titulo-crescimento" className="font-display flex items-center gap-2 text-lg font-semibold">
+      <h2 id="titulo-crescimento" className="flex items-center gap-2 text-lg font-semibold">
         <Sparkles className="size-5 text-gold" aria-hidden /> Meu crescimento
       </h2>
       <p className="text-xs text-ink-muted">Conquistas validadas pela equipe, somadas ao longo do tempo. Sem comparação com outras alunas.</p>
@@ -443,13 +443,13 @@ function Grafico({ pontos, inicio, fim, largura, foco, setFoco }: { pontos: Reg[
         {ticksY.map((v) => (
           <g key={v}>
             <line x1={m.esq} x2={m.esq + w} y1={y(v)} y2={y(v)} stroke="var(--color-line)" strokeWidth={1} />
-            <text x={m.esq - 8} y={y(v)} dy="0.32em" textAnchor="end" className="fill-ink-muted text-[11px] tabular-nums">
+            <text x={m.esq - 8} y={y(v)} dy="0.32em" textAnchor="end" className="fill-ink-muted text-2xs tabular-nums">
               {v}
             </text>
           </g>
         ))}
         {ticksX.map((d) => (
-          <text key={d} x={x(d)} y={altura - 8} textAnchor="middle" className="fill-ink-muted text-[11px]">
+          <text key={d} x={x(d)} y={altura - 8} textAnchor="middle" className="fill-ink-muted text-2xs">
             {nomeMes(d)}
           </text>
         ))}

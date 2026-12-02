@@ -66,7 +66,7 @@ export function PaginaPublicacao({ p, base, acoes, children }: { p: Reg; base: B
             {preco && (
               <p className="rounded-lg bg-gold-soft px-3 py-2">
                 <span className="block text-xs text-ink-muted">{produto ? 'Preço' : 'Investimento'}</span>
-                <span className="font-display text-xl font-semibold text-brand-700">{preco}</span>
+                <span className="text-xl font-semibold text-brand-700">{preco}</span>
               </p>
             )}
             {!produto && (d.formato || d.local) && (
@@ -108,25 +108,25 @@ export function PaginaPublicacao({ p, base, acoes, children }: { p: Reg; base: B
       <div className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
         <section className="card space-y-4 p-5">
           <div>
-            <h2 className="font-display text-base font-semibold">{produto ? 'Sobre o produto' : p.tipo ? 'Sobre o serviço' : 'Descrição'}</h2>
+            <h2 className="text-base font-semibold">{produto ? 'Sobre o produto' : p.tipo ? 'Sobre o serviço' : 'Descrição'}</h2>
             <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-ink-soft">{p.descricao}</p>
           </div>
           {!produto && d.atendimento && (
             <div>
-              <h2 className="font-display text-base font-semibold">Como é o atendimento</h2>
+              <h2 className="text-base font-semibold">Como é o atendimento</h2>
               <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-ink-soft">{d.atendimento}</p>
             </div>
           )}
           {produto && d.como_comprar && (
             <div>
-              <h2 className="font-display text-base font-semibold">Como comprar</h2>
+              <h2 className="text-base font-semibold">Como comprar</h2>
               <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-ink-soft">{d.como_comprar}</p>
             </div>
           )}
         </section>
         {lista && lista.length > 0 && (
           <section className="card p-5">
-            <h2 className="font-display text-base font-semibold">{produto ? 'Características' : 'Benefícios'}</h2>
+            <h2 className="text-base font-semibold">{produto ? 'Características' : 'Benefícios'}</h2>
             <ul className="mt-2 space-y-1.5 text-sm text-ink-soft">
               {lista.map((item, i) => (
                 <li key={i} className="flex gap-2">

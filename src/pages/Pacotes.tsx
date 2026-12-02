@@ -40,7 +40,7 @@ export function Pacotes() {
             <article key={p.id} className="card p-4">
               <div className="flex flex-wrap items-start justify-between gap-2">
                 <div>
-                  <h2 className="font-display text-lg font-semibold">
+                  <h2 className="text-lg font-semibold">
                     {p.nome} {!p.ativo && <Selo>Inativo</Selo>}
                   </h2>
                   <p className="text-xs text-ink-muted">

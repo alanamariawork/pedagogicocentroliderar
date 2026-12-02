@@ -208,7 +208,7 @@ function DetalheEquipe({ id, onFechar, onMudou }: { id: string; onFechar: () => 
             />
             {dados.historico?.length > 0 && (
               <section className="card p-5">
-                <h2 className="font-display text-base font-semibold">Registro</h2>
+                <h2 className="text-base font-semibold">Registro</h2>
                 <ul className="mt-2 space-y-1 text-sm text-ink-soft">
                   {(dados.historico as Reg[]).map((h, i) => {
                     let motivo: string | null = null

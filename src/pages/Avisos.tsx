@@ -301,7 +301,7 @@ export function EnviosAvisos({ pessoaId }: { pessoaId?: string }) {
     <section className="card p-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="font-display text-base font-semibold">Envios por e-mail e WhatsApp</h2>
+          <h2 className="text-base font-semibold">Envios por e-mail e WhatsApp</h2>
           <p className="text-sm text-ink-soft">Cada aviso do sino também vai para o e-mail e o WhatsApp cadastrados em Clientes. Se um envio falhar, o sistema tenta de novo sozinho algumas vezes.</p>
         </div>
         <button type="button" className="btn-secondary btn-sm" disabled={ocupado} onClick={() => tentar()}>

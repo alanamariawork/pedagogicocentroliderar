@@ -1,53 +1,70 @@
 @import 'tailwindcss';
 
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/playfair-display';
+
 /*
- * TEMA — sugestão visual (não é identidade oficial): tons claros, vinho e
- * detalhes dourados discretos. Toda a interface usa estas variáveis; para aplicar
- * a identidade oficial, troque apenas os valores abaixo.
+ * IDENTIDADE VISUAL — Centro Liderar · Diamante Business (recomendação da Ana do Marketing, 02/12/2026).
+ * Vinho é a cor da marca (ação, menu lateral, destaques); a base é a mesma do backoffice
+ * e do financeiro: fundo areia, superfícies brancas, texto marrom-grafite e dourado só em
+ * detalhes (fios, ícones, selos; nunca em texto pequeno nem em botão).
+ * Tipografia: Inter na interface; Playfair Display só em títulos de página e destaques
+ * (nunca em tabelas, formulários ou números).
+ * Toda a interface usa estas variáveis: para ajustar a identidade, troque só os valores abaixo.
  */
 @theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-sans: 'Inter Variable', Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: 'Playfair Display Variable', 'Playfair Display', Georgia, 'Times New Roman', serif;
 
-  --color-brand-50: #f8eef1;
-  --color-brand-100: #f0dbe2;
-  --color-brand-500: #8a3352;
-  --color-brand-600: #722642;
-  --color-brand-700: #5e1a33;
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+
+  /* Principal (vinho Centro Liderar; HEX a confirmar com o arquivo do logotipo) */
+  --color-brand-50: #f8eef0;
+  --color-brand-100: #f0dde1;
+  --color-brand-500: #7a3346;
+  --color-brand-600: #66293a;
+  --color-brand-700: #522131;
+  --color-brand-800: #3b1a24;
   --color-brand-contrast: #ffffff;
 
-  --color-gold: #9a7738;
-  --color-gold-soft: #f6efe1;
-  --color-gold-line: #dcc89f;
+  /* Acento (dourado) */
+  --color-gold: #86653f;
+  --color-gold-soft: #f3ede5;
+  --color-gold-line: #dcc7a8;
+  --color-gold-strong: #a07a4f;
 
-  --color-canvas: #faf7f4;
+  /* Fundos, linhas e texto */
+  --color-canvas: #ebe4da;
   --color-surface: #ffffff;
-  --color-surface-muted: #f4efea;
-  --color-line: #e8e1da;
-  --color-line-strong: #cfc4b9;
-  --color-ink: #2a1d22;
-  --color-ink-soft: #46363c;
-  --color-ink-muted: #6b5b61;
-  --color-focus: #8a3352;
+  --color-surface-muted: #f5f1ec;
+  --color-line: #e9e2da;
+  --color-line-strong: #d9cfc4;
+  --color-ink: #2c2522;
+  --color-ink-soft: #574d47;
+  --color-ink-muted: #675c55;
+  --color-focus: #66293a;
 
-  --color-sidebar: #3b1222;
-  --color-sidebar-ink: #f6ece6;
-  --color-sidebar-muted: #d2bcc3;
-  --color-sidebar-active: #561b31;
+  /* Menu lateral */
+  --color-sidebar: #3b232a;
+  --color-sidebar-ink: #f5efe7;
+  --color-sidebar-muted: #c9b3ab;
+  --color-sidebar-active: #66444d;
 
-  --color-success: #2e6b45;
-  --color-success-soft: #ebf5ee;
-  --color-danger: #a8302a;
-  --color-danger-soft: #fbefed;
-  --color-warning: #7d5300;
-  --color-warning-soft: #fdf5e6;
-  --color-info: #2f5d86;
-  --color-info-soft: #edf3f9;
+  /* Estados */
+  --color-success: #2f7a55;
+  --color-success-soft: #e6f2ea;
+  --color-danger: #b3261e;
+  --color-danger-soft: #fbe9e7;
+  --color-warning: #8a5a0f;
+  --color-warning-soft: #fbf1dc;
+  --color-info: #2d5a7a;
+  --color-info-soft: #e6eef5;
 
-  --radius-card: 0.85rem;
+  --radius-card: 0.75rem;
   --radius-control: 0.5rem;
-  --shadow-card: 0 1px 2px rgb(42 29 34 / 0.04), 0 2px 10px rgb(42 29 34 / 0.04);
-  --shadow-overlay: 0 16px 40px rgb(42 29 34 / 0.2);
+  --shadow-card: 0 1px 2px rgb(44 37 34 / 0.05), 0 8px 20px -14px rgb(44 37 34 / 0.35);
+  --shadow-overlay: 0 18px 48px rgb(44 37 34 / 0.16), 0 2px 8px rgb(44 37 34 / 0.06);
 }
 
 html,
@@ -61,6 +78,26 @@ body {
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+summary,
+[role='button'] {
+  touch-action: manipulation;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+select {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
 }
 
 :where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex='-1'])):focus-visible {
@@ -75,7 +112,7 @@ body {
   @apply inline-flex items-center justify-center gap-2 rounded-[var(--radius-control)] px-3.5 py-2 text-sm font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-60;
 }
 @utility btn-primary {
-  @apply btn bg-brand-700 text-brand-contrast hover:bg-brand-600;
+  @apply btn bg-brand-600 text-brand-contrast shadow-[0_1px_2px_rgb(44_37_34/0.08)] hover:bg-brand-700 active:bg-brand-800;
 }
 @utility btn-secondary {
   @apply btn border border-line-strong bg-surface text-ink-soft hover:bg-surface-muted;
@@ -93,7 +130,7 @@ body {
   @apply rounded-[var(--radius-card)] border border-line bg-surface shadow-[var(--shadow-card)];
 }
 @utility eyebrow {
-  @apply text-[11px] font-semibold tracking-[0.08em] text-ink-muted uppercase;
+  @apply text-2xs font-semibold tracking-[0.1em] text-ink-muted uppercase;
 }
 @utility tabela {
   @apply w-full text-left text-sm [&_td]:border-t [&_td]:border-line [&_td]:px-3 [&_td]:py-2.5 [&_td]:align-top [&_th]:px-3 [&_th]:py-2 [&_th]:text-xs [&_th]:font-semibold [&_th]:text-ink-muted [&_th]:whitespace-nowrap;

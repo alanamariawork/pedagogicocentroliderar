@@ -36,7 +36,7 @@ export function MeusDados() {
     <div className="grid gap-4 lg:grid-cols-2">
       <section className="card p-4">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="font-display text-base font-semibold">Dados cadastrais</h2>
+          <h2 className="text-base font-semibold">Dados cadastrais</h2>
           <button type="button" className="btn-secondary btn-sm" onClick={() => setEditando(true)}>
             <Pencil className="size-3.5" aria-hidden /> Editar contato e redes
           </button>
@@ -52,7 +52,7 @@ export function MeusDados() {
       </section>
 
       <section className="card p-4">
-        <h2 className="font-display text-base font-semibold">Programa</h2>
+        <h2 className="text-base font-semibold">Programa</h2>
         {!m ? (
           <p className="mt-2 text-sm text-ink-muted">Ainda não há uma matrícula vinculada ao seu acesso.</p>
         ) : (
@@ -71,7 +71,7 @@ export function MeusDados() {
       </section>
 
       <section className="card p-4">
-        <h2 className="font-display text-base font-semibold">Redes sociais</h2>
+        <h2 className="text-base font-semibold">Redes sociais</h2>
         {redes.length === 0 ? (
           <div className="mt-2 rounded-[var(--radius-control)] border border-dashed border-line-strong bg-surface-muted/50 px-4 py-5 text-center text-sm text-ink-muted">
             <p>Você ainda não informou suas redes sociais.</p>
@@ -99,7 +99,7 @@ export function MeusDados() {
       </section>
 
       <section className="card p-4">
-        <h2 className="font-display flex items-center gap-2 text-base font-semibold">
+        <h2 className="flex items-center gap-2 text-base font-semibold">
           <FileText className="size-4.5 text-gold" aria-hidden /> Contrato
         </h2>
         {!m ? (

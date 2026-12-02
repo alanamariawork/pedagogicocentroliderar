@@ -28,7 +28,7 @@ export function Inicio() {
     <div className="space-y-4">
       <section className="rounded-[var(--radius-card)] bg-gradient-to-br from-brand-700 to-brand-500 p-5 text-white shadow-sm">
         <p className="text-sm text-white/80 first-letter:uppercase">{dataPorExtenso(dados.hoje)}</p>
-        <h2 className="font-display mt-0.5 text-2xl font-semibold">Olá, {primeiroNome}!</h2>
+        <h2 className="mt-0.5 font-display text-3xl font-medium italic text-balance">Olá, {primeiroNome}!</h2>
         {m ? (
           <p className="mt-1 text-sm text-white/85">
             {dados.semana ? `Semana ${dados.semana} do programa` : `Seu programa começa em ${formatarData(m.data_inicio)}`}
@@ -78,7 +78,7 @@ function ProximoPasso({ dados }: { dados: Reg }) {
       <p className="text-xs font-medium tracking-wide text-white/75 uppercase">Seu próximo passo</p>
       {e ? (
         <>
-          <p className="font-display mt-1 text-lg font-semibold">
+          <p className="mt-1 text-lg font-semibold">
             Etapa {e.numero} de {e.total}: {e.titulo}
           </p>
           <p className="text-sm text-white/85">
@@ -105,7 +105,7 @@ function Cartao({ titulo, icone: Icone, acao, children }: { titulo: string; icon
   return (
     <section className="card p-4">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="font-display flex items-center gap-2 text-base font-semibold">
+        <h2 className="flex items-center gap-2 text-base font-semibold">
           <Icone className="size-4.5 text-gold" aria-hidden /> {titulo}
         </h2>
         {acao && (
@@ -166,7 +166,7 @@ function MentoriasRealizadas({ mentorias, contratadas }: { mentorias: Reg; contr
       ) : (
         <div className="grid gap-4 sm:grid-cols-[10rem_1fr]">
           <div>
-            <p className="font-display text-4xl font-semibold text-brand-700 tabular-nums">{mentorias.total}</p>
+            <p className="text-4xl font-semibold text-brand-700 tabular-nums">{mentorias.total}</p>
             <p className="text-xs text-ink-muted">{contratadas ? `de ${contratadas} encontro(s) contratado(s)` : 'encontro(s) realizado(s)'}</p>
             <ul className="mt-2 space-y-0.5 text-xs text-ink-soft">
               {(mentorias.por_tipo as Reg[]).map((t) => (
@@ -243,7 +243,7 @@ function ResumoExecutivo({ resumo, ultima }: { resumo: Reg; ultima: Reg | null }
   )
   return (
     <section className="card p-4" aria-labelledby="resumo-titulo">
-      <h2 id="resumo-titulo" className="font-display text-base font-semibold">
+      <h2 id="resumo-titulo" className="text-base font-semibold">
         Resumo executivo
       </h2>
       <dl className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
@@ -296,7 +296,7 @@ function ResumoExecutivo({ resumo, ultima }: { resumo: Reg; ultima: Reg | null }
         <Item rotulo="Mentorias">
           {mt.contratadas ? (
             <>
-              <span className="font-display text-lg font-semibold tabular-nums">
+              <span className="text-lg font-semibold tabular-nums">
                 {mt.realizadas}/{mt.contratadas}
               </span>
               <span className="block text-xs text-ink-muted">realizadas / contratadas</span>
@@ -393,7 +393,7 @@ function FraseDoDia({ frases }: { frases: Reg[] }) {
   return (
     <section className="card bg-gold-soft/60 p-4">
       <Quote className="size-5 text-gold" aria-hidden />
-      <blockquote className="font-display mt-1 text-lg leading-snug text-ink">{f.texto}</blockquote>
+      <blockquote className="mt-1 text-lg leading-snug text-ink">{f.texto}</blockquote>
       {f.autoria && <p className="mt-1 text-xs text-ink-muted">{f.autoria}</p>}
       {frases.length > 1 && (
         <button type="button" className={cx('btn-ghost btn-sm mt-2 -ml-2')} onClick={() => setN((x) => x + 1)}>

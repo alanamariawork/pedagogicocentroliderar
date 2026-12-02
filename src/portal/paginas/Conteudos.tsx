@@ -59,7 +59,7 @@ export function Conteudos({ secao, destaqueId }: { secao: Secao; destaqueId?: st
           <section key={e.id} aria-label={`Estante ${e.titulo}`} className="rounded-[var(--radius-card)] border border-line bg-surface-muted/40 p-4">
             <div className="mb-3 flex flex-wrap items-start justify-between gap-2">
               <div className="min-w-0">
-                <h2 className="font-display flex items-center gap-2 text-lg font-semibold">
+                <h2 className="flex items-center gap-2 text-lg font-semibold">
                   <LibraryBig className="size-5 text-gold" aria-hidden /> {e.titulo}
                 </h2>
                 {e.descricao && <p className="mt-0.5 text-sm whitespace-pre-line text-ink-soft">{e.descricao}</p>}
@@ -76,7 +76,7 @@ export function Conteudos({ secao, destaqueId }: { secao: Secao; destaqueId?: st
       })}
       {[...grupos].map(([cat, lista]) => (
         <section key={cat} aria-label={cat || undefined}>
-          {cat && <h2 className="font-display mb-2 text-lg font-semibold">{cat}</h2>}
+          {cat && <h2 className="mb-2 text-lg font-semibold">{cat}</h2>}
           <ul className={secao === 'livros' ? 'grid gap-3 sm:grid-cols-2 lg:grid-cols-3' : 'grid items-start gap-3 lg:grid-cols-2'}>{lista.map(doItem)}</ul>
         </section>
       ))}

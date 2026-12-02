@@ -82,7 +82,7 @@ export function JornadaAluna({ m }: { m: Reg }) {
               <p className="eyebrow flex flex-wrap items-center gap-2">
                 {e.trilha_nome} {e.pilar_nome ? <SeloPilar pilar={{ nome: e.pilar_nome, cor: e.pilar_cor, ordem: e.pilar_ordem }} /> : '· sem pilar'}
               </p>
-              <h3 className="font-display text-base font-semibold">{e.titulo}</h3>
+              <h3 className="text-base font-semibold">{e.titulo}</h3>
               {e.personalizada && (
                 <p className="text-xs text-ink-muted">
                   Adaptada para esta aluna{e.personalizada_por_nome ? ` por ${e.personalizada_por_nome}` : ''}

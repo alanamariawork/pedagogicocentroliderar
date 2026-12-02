@@ -99,7 +99,7 @@ function Feed({ aba }: { aba: 'explorar' | 'minhas' }) {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-xs font-medium tracking-widest text-gold-line uppercase">Comunidade Diamante</p>
-              <h2 className="font-display text-xl font-semibold">Mural de oportunidades</h2>
+              <h2 className="text-xl font-semibold">Mural de oportunidades</h2>
               <p className="mt-1 max-w-xl text-sm text-white/85">Produtos e serviços das alunas. Conheça os negócios, curta e comente. {dados.moderada && 'Cada publicação passa pela equipe antes de aparecer.'}</p>
             </div>
             {dados.pode_publicar && (

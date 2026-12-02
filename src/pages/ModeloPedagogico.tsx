@@ -65,7 +65,7 @@ export function ModeloPedagogico() {
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-        <h2 className="font-display text-lg font-semibold">Etapas</h2>
+        <h2 className="text-lg font-semibold">Etapas</h2>
         {config && dados.trilhas.length > 0 && (
           <button type="button" className="btn-primary" onClick={() => setEtapa('nova')}>
             <Plus className="size-4" aria-hidden /> Nova etapa

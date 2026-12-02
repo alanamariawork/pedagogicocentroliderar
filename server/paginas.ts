@@ -73,10 +73,11 @@ function redirecionar(url: URL, destino: string) {
 
 function semAcesso() {
   const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sem acesso · Diamante Business</title>
-<style>body{margin:0;font-family:system-ui,sans-serif;background:#faf7f2;color:#2b1a1f;display:grid;place-items:center;min-height:100vh;padding:16px}
-main{max-width:420px;background:#fff;border:1px solid #e8dccb;border-radius:12px;padding:28px;text-align:center}
-h1{font-size:1.2rem;color:#6b1d2f;margin:0 0 8px}a{color:#6b1d2f;font-weight:600}</style></head>
+<title>Sem acesso · Diamante Business · Centro Liderar</title>
+<meta name="theme-color" content="#ebe4da">
+<style>body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#ebe4da;color:#2c2522;display:grid;place-items:center;min-height:100vh;padding:16px;-webkit-font-smoothing:antialiased}
+main{max-width:420px;background:#fff;border:1px solid #e9e2da;border-radius:12px;padding:28px;text-align:center;box-shadow:0 1px 2px rgb(44 37 34/.05),0 8px 20px -14px rgb(44 37 34/.35)}
+h1{font-family:'Playfair Display',Georgia,serif;font-size:1.4rem;font-weight:600;color:#2c2522;margin:0 0 8px;text-wrap:balance}p{color:#574d47}a{color:#66293a;font-weight:600}a:focus-visible{outline:2px solid #66293a;outline-offset:2px}</style></head>
 <body><main><h1>Sem acesso ao sistema pedagógico</h1>
 <p>Sua conta não tem um perfil pedagógico. Peça a uma administradora para liberar o acesso.</p>
 <p><a href="/">Voltar ao backoffice</a></p></main></body></html>`
