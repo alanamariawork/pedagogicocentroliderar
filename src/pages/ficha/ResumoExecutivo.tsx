@@ -34,7 +34,7 @@ export function ResumoExecutivo({ m, pessoa }: { m: Reg; pessoa: Reg }) {
         {blocos.map((b) => (
           <div key={b.rotulo} className="min-w-0">
             <dt className="text-xs text-ink-muted">{b.rotulo}</dt>
-            <dd className={b.rotulo === 'Próxima ação' ? 'text-sm text-ink' : 'font-display text-lg font-semibold text-ink tabular-nums'}>{b.valor}</dd>
+            <dd className={b.rotulo === 'Próxima ação' ? 'text-sm text-ink' : 'text-lg font-semibold text-ink tabular-nums'}>{b.valor}</dd>
             {b.detalhe && <dd className="truncate text-xs text-ink-muted">{b.detalhe}</dd>}
           </div>
         ))}

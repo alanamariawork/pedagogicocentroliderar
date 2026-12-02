@@ -209,7 +209,7 @@ function Indicador({ titulo, valor, ajuda, tom }: { titulo: string; valor: numbe
   return (
     <div className="card p-4">
       <p className="eyebrow">{titulo}</p>
-      <p className={cx('mt-1 font-display text-3xl font-semibold', tom === 'perigo' ? 'text-danger' : tom === 'alerta' ? 'text-warning' : 'text-brand-700')}>{valor}</p>
+      <p className={cx('mt-1 text-3xl font-semibold', tom === 'perigo' ? 'text-danger' : tom === 'alerta' ? 'text-warning' : 'text-brand-700')}>{valor}</p>
       <p className="text-xs text-ink-muted">{ajuda}</p>
     </div>
   )

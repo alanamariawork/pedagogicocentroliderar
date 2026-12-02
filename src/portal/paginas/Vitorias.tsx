@@ -24,7 +24,7 @@ export function Vitorias() {
     <div className="space-y-4">
       <section className="card flex flex-wrap items-center justify-between gap-3 p-4">
         <div>
-          <h2 className="font-display text-lg font-semibold">Conte uma vitória</h2>
+          <h2 className="text-lg font-semibold">Conte uma vitória</h2>
           <p className="text-sm text-ink-soft">A equipe analisa e, quando validar, ela entra no seu histórico de crescimento.</p>
         </div>
         <button type="button" className="btn-primary" onClick={() => setNova(true)}>
@@ -33,7 +33,7 @@ export function Vitorias() {
       </section>
       {enviadas.length > 0 && (
         <section className="card p-4">
-          <h2 className="font-display text-base font-semibold">Vitórias que enviei</h2>
+          <h2 className="text-base font-semibold">Vitórias que enviei</h2>
           <ul className="mt-2 divide-y divide-line">
             {enviadas.map((v) => (
               <li key={v.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">

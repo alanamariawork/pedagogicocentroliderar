@@ -59,7 +59,7 @@ export function Capa({ base, id, nome, className }: { base: BaseMural; id?: stri
   if (id) return <img src={urlImagem(base, id)} alt="" loading="lazy" decoding="async" className={cx('size-full object-cover', className)} />
   return (
     <div className={cx('flex size-full items-center justify-center bg-gradient-to-br from-brand-700 via-brand-600 to-gold', className)} aria-hidden>
-      <span className="font-display text-5xl font-semibold text-white/90">{inicial(nome)}</span>
+      <span className="font-display text-5xl font-medium text-white/90">{inicial(nome)}</span>
     </div>
   )
 }
@@ -103,7 +103,7 @@ export function CardPublicacao({ p, base, href, mostrarSituacao, rodape, onAbrir
             <Logo base={base} id={p.logo_id} nome={negocio} />
             <span className="mb-0.5 truncate text-xs font-medium tracking-wide text-gold uppercase">{nomeCategoria(p)}</span>
           </div>
-          <h3 className="mt-1 font-display text-lg leading-snug font-semibold text-ink">{p.titulo}</h3>
+          <h3 className="mt-1 text-lg leading-snug font-semibold text-ink">{p.titulo}</h3>
           <p className="text-sm font-medium text-brand-700">{negocio}</p>
           <p className="line-clamp-3 text-sm text-ink-soft">{p.resumo}</p>
           {p.situacao === 'recusada' && p.motivo_moderacao && <p className="text-xs text-danger">Motivo: {p.motivo_moderacao}</p>}

@@ -47,7 +47,7 @@ export function Sino({ naoLidas, onLidas }: { naoLidas: number; onLidas: () => v
       >
         <Bell className="size-5" aria-hidden />
         {naoLidas > 0 && (
-          <span className="absolute top-0.5 right-0.5 inline-flex min-w-4 items-center justify-center rounded-full bg-brand-700 px-1 text-[10px] leading-4 font-semibold text-white tabular-nums">
+          <span className="absolute top-0.5 right-0.5 inline-flex min-w-4 items-center justify-center rounded-full bg-brand-700 px-1 text-2xs leading-4 font-semibold text-white tabular-nums">
             {naoLidas > 9 ? '9+' : naoLidas}
           </span>
         )}

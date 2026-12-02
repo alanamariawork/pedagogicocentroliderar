@@ -47,7 +47,7 @@ export function LinhaDoTempo({ linha }: { linha: Reg }) {
       <div className="mb-3 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <CalendarRange className="size-5 text-gold" aria-hidden />
-          <h2 id="titulo-linha-tempo" className="font-display text-lg font-semibold">Linha do tempo do seu plano</h2>
+          <h2 id="titulo-linha-tempo" className="text-lg font-semibold">Linha do tempo do seu plano</h2>
         </div>
         <div className="hidden gap-1 sm:flex">
           <button type="button" className="btn-ghost btn-sm" onClick={() => rolar(-1)} aria-label="Meses anteriores">
@@ -80,23 +80,23 @@ function CartaoMes({ m, programa }: { m: Reg; programa: string | null }) {
       role="listitem"
       data-atual={atual}
       className={cx(
-        'group flex w-[17.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-[var(--radius-card)] border bg-surface shadow-sm transition hover:shadow-md sm:w-[19rem]',
+        'group flex w-[17.5rem] shrink-0 snap-start flex-col overflow-hidden rounded-[var(--radius-card)] border bg-surface shadow-sm transition-shadow hover:shadow-md sm:w-[19rem]',
         atual ? 'border-gold-line ring-2 ring-gold/40' : 'border-line',
       )}
     >
       <div
         className={cx(
           'relative flex aspect-[16/8] flex-col justify-between overflow-hidden p-4 text-white',
-          m.situacao === 'futuro' ? 'bg-gradient-to-br from-brand-500 to-[#b25a77]' : m.situacao === 'concluido' ? 'bg-gradient-to-br from-brand-700 to-brand-600' : 'bg-gradient-to-br from-brand-700 to-brand-500',
+          m.situacao === 'futuro' ? 'bg-gradient-to-br from-brand-500 to-brand-600' : m.situacao === 'concluido' ? 'bg-gradient-to-br from-brand-800 to-brand-700' : 'bg-gradient-to-br from-brand-700 to-brand-500',
         )}
       >
         <Gem className="absolute -right-6 -bottom-8 size-36 text-white/10" aria-hidden />
         <div className="flex items-start justify-between">
-          <span className="text-xs font-medium tracking-[0.18em] text-[#f1dfb8] uppercase">{programa ?? 'Seu plano'}</span>
-          <Gem className="size-5 text-[#e6cf9c]" aria-hidden />
+          <span className="text-xs font-medium tracking-[0.18em] text-gold-line uppercase">{programa ?? 'Seu plano'}</span>
+          <Gem className="size-5 text-gold-line" aria-hidden />
         </div>
         <div>
-          <p className="font-display text-4xl leading-none font-semibold">Mês {dois(m.numero)}</p>
+          <p className="font-display text-4xl leading-none font-medium">Mês {dois(m.numero)}</p>
           <p className="mt-1 text-sm text-white/85 first-letter:uppercase">{periodo(m)}</p>
         </div>
         <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-md bg-white px-2 py-1 text-xs font-semibold text-ink shadow-sm">
@@ -116,7 +116,7 @@ function CartaoMes({ m, programa }: { m: Reg; programa: string | null }) {
         </div>
         <div className="mt-auto flex items-end justify-between gap-3 pt-2">
           <BarraProgresso progresso={m.progresso} className="flex-1" />
-          <PlayCircle className="size-6 shrink-0 text-brand-600 transition group-hover:scale-110" aria-hidden />
+          <PlayCircle className="size-6 shrink-0 text-brand-600 transition-transform group-hover:scale-110 motion-reduce:transition-none" aria-hidden />
         </div>
       </div>
     </a>
@@ -139,7 +139,7 @@ export function MesDoPlano({ numero }: { numero: string | undefined }) {
       </a>
       <section className="card p-5">
         <p className="text-xs font-medium tracking-[0.18em] text-gold uppercase">{dados.programa ?? 'Seu plano'}</p>
-        <h2 className="font-display mt-1 text-2xl font-semibold">Mês {dois(m.numero)}</h2>
+        <h2 className="mt-1 text-2xl font-semibold">Mês {dois(m.numero)}</h2>
         <p className="mt-1 text-sm text-ink-soft">
           Início: {formatarData(m.inicio)} · Encerra: {formatarData(m.fim)} · {SITUACAO[m.situacao]?.rotulo}
         </p>

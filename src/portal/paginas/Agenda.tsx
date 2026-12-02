@@ -22,7 +22,7 @@ export function Agenda() {
     <div className="space-y-4">
       <section className="card p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-display flex items-center gap-2 text-lg font-semibold">
+          <h2 className="flex items-center gap-2 text-lg font-semibold">
             <CalendarDays className="size-5 text-gold" aria-hidden /> Próximos encontros
           </h2>
           <a href={hrefAluna('mentorias')} className="btn-secondary btn-sm">
@@ -66,7 +66,7 @@ export function Agenda() {
       </section>
       {realizados.length > 0 && (
         <section className="card p-4">
-          <h2 className="font-display text-lg font-semibold">Encontros realizados</h2>
+          <h2 className="text-lg font-semibold">Encontros realizados</h2>
           <ul className="mt-2 divide-y divide-line">
             {realizados.map((e) => (
               <li key={e.id} className="flex flex-wrap justify-between gap-2 py-2 text-sm">

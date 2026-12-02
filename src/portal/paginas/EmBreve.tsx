@@ -20,7 +20,7 @@ export function EmBreve({ pagina }: { pagina: PaginaAluna }) {
       <span className="mb-3 inline-flex size-12 items-center justify-center rounded-full bg-gold-soft text-gold">
         <Icone className="size-6" aria-hidden />
       </span>
-      <p className="font-display text-lg font-semibold text-ink">Em breve</p>
+      <p className="text-lg font-semibold text-ink">Em breve</p>
       <p className="mt-1 max-w-md text-sm text-ink-soft">{t.texto}</p>
       <a href={hrefAluna(t.acao.pagina)} className="btn-primary mt-5">
         {t.acao.rotulo}

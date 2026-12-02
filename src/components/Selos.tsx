@@ -72,13 +72,13 @@ export function IdAluna({ codigo, className }: { codigo: number | null | undefin
 
 /* Pilares (Ação, Gestão, Escala): cor própria + nome sempre escrito, igual na equipe e no portal. */
 const CORES_PILAR_CSS: Record<CorPilar, string> = {
-  vinho: 'bg-[#f6e3ea] text-[#6b1530] border-[#e7bfcc]',
-  dourado: 'bg-[#f7ecd4] text-[#6e4f10] border-[#e3cc96]',
-  verde: 'bg-[#e1f1ea] text-[#1d5a45] border-[#b5dccb]',
-  azul: 'bg-[#e3edf7] text-[#24496d] border-[#bcd2ea]',
-  roxo: 'bg-[#ece6f5] text-[#4b3175] border-[#d1c4e6]',
+  vinho: 'bg-brand-50 text-brand-700 border-brand-100',
+  dourado: 'bg-gold-soft text-gold border-gold-line',
+  verde: 'bg-success-soft text-success border-[#c3e0cf]',
+  azul: 'bg-info-soft text-info border-[#cbd9e6]',
+  roxo: 'bg-[#efeaf3] text-[#58426e] border-[#d9cfe3]',
 }
-const PONTO_PILAR: Record<CorPilar, string> = { vinho: 'bg-[#8a1c3a]', dourado: 'bg-[#b08423]', verde: 'bg-[#2b8a68]', azul: 'bg-[#3a6fa3]', roxo: 'bg-[#6b4aa0]' }
+const PONTO_PILAR: Record<CorPilar, string> = { vinho: 'bg-brand-500', dourado: 'bg-gold-strong', verde: 'bg-success', azul: 'bg-info', roxo: 'bg-[#6e5687]' }
 
 export function classePilar(p: { nome?: string | null; cor?: string | null; ordem?: number | null } | null | undefined) {
   const c = corDoPilar(p)

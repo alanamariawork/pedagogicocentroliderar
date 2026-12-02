@@ -26,7 +26,7 @@ export function LinksImportantes() {
         <div className="grid gap-4 md:grid-cols-2">
           {[...grupos].map(([categoria, links]) => (
             <section key={categoria} className="card p-4">
-              <h2 className="font-display text-base font-semibold">{categoria}</h2>
+              <h2 className="text-base font-semibold">{categoria}</h2>
               <ul className="mt-2 space-y-2">
                 {links.map((l) => (
                   <li key={l.id}>

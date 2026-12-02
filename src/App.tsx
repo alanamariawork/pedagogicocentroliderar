@@ -5,7 +5,6 @@ import {
   CalendarCheck2,
   CalendarClock,
   ClipboardList, Megaphone, LibraryBig,
-  Gem,
   LayoutDashboard,
   LogOut,
   ArrowLeft,
@@ -19,6 +18,7 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import { ProvedorFeedback } from './components/Feedback'
+import { Marca } from './components/Marca'
 import { AlertaErro, Carregando } from './components/Estados'
 import { ProvedorSessao, useSessao } from './state/Sessao'
 import { href, irPara, useRota, type PaginaId, type Rota } from './lib/rotas'
@@ -41,7 +41,7 @@ import { Conta } from './pages/Conta'
 import { PortalAluna } from './portal/PortalAluna'
 import { Avisos } from './pages/Avisos'
 
-export const NOME_SISTEMA = 'Diamante Business | Gestão da Jornada'
+export const NOME_SISTEMA = 'Diamante Business · Centro Liderar'
 
 interface ItemMenu {
   id: PaginaId
@@ -113,20 +113,6 @@ function Raiz() {
   return <Equipe />
 }
 
-function Marca({ claro }: { claro?: boolean }) {
-  return (
-    <div className="flex items-center gap-2.5">
-      <span className={cx('inline-flex size-9 items-center justify-center rounded-full border', claro ? 'border-gold-line/50 text-gold-line' : 'border-gold-line text-gold')}>
-        <Gem className="size-4.5" aria-hidden />
-      </span>
-      <div className="leading-tight">
-        <p className={cx('font-display text-[15px] font-semibold', claro ? 'text-white' : 'text-brand-700')}>Diamante Business</p>
-        <p className={cx('text-[11px] tracking-wide', claro ? 'text-sidebar-muted' : 'text-ink-muted')}>Gestão da Jornada</p>
-      </div>
-    </div>
-  )
-}
-
 /** Sem sessão válida (ela terminou ou a conta não tem perfil pedagógico). Alunas e mentoras entram pelo login do Diamante Business; o restante da equipe, pelo backoffice. */
 function SemSessao() {
   const { erro } = useSessao()
@@ -140,7 +126,7 @@ function SemSessao() {
           <Marca />
         </div>
         <div className="card space-y-4 p-6">
-          <h1 className="font-display text-xl font-semibold text-ink">{semPerfil ? 'Sem acesso' : 'Sua sessão terminou'}</h1>
+          <h1 className="font-display text-2xl font-semibold text-ink">{semPerfil ? 'Sem acesso' : 'Sua sessão terminou'}</h1>
           {semPerfil ? <AlertaErro mensagem={erro!.mensagem} /> : <p className="text-sm text-ink-soft">Entre novamente para continuar.</p>}
           <a className="btn-primary w-full text-center" href={semPerfil ? (diamante ? '/diamante/entrar' : '/') : diamante ? '/diamante/entrar' : `/entrar?de=${encodeURIComponent('/produtos/')}`}>
             {semPerfil ? 'Voltar' : 'Entrar'}
@@ -184,7 +170,7 @@ function Equipe() {
                   aria-current={atual ? 'page' : undefined}
                   className={cx(
                     'flex items-center gap-3 rounded-[var(--radius-control)] px-3 py-2 text-sm transition-colors',
-                    atual ? 'bg-sidebar-active font-medium text-white shadow-[inset_3px_0_0_0_var(--color-gold-line)]' : 'text-sidebar-muted hover:bg-white/5 hover:text-sidebar-ink',
+                    atual ? 'bg-sidebar-active font-medium text-white shadow-[inset_3px_0_0_0_var(--color-gold-strong)]' : 'text-sidebar-muted hover:bg-white/5 hover:text-sidebar-ink',
                   )}
                 >
                   <Icone className="size-4 shrink-0" aria-hidden />
@@ -228,7 +214,7 @@ function Equipe() {
         </aside>
         {menuAberto && (
           <div className="fixed inset-0 z-40 lg:hidden">
-            <div className="absolute inset-0 bg-gray-900/40" onClick={() => setMenuAberto(false)} aria-hidden />
+            <div className="absolute inset-0 bg-ink/40" onClick={() => setMenuAberto(false)} aria-hidden />
             <div className="absolute inset-y-0 left-0 w-72 max-w-[85%]">
               {menu}
               <button type="button" className="absolute top-4 right-3 rounded p-1.5 text-sidebar-ink hover:bg-white/10" onClick={() => setMenuAberto(false)} aria-label="Fechar menu">
@@ -244,8 +230,8 @@ function Equipe() {
                 <Menu className="size-5" aria-hidden />
               </button>
               <div className="min-w-0 flex-1">
-                <p className="eyebrow">Diamante Business</p>
-                <h1 ref={tituloRef} tabIndex={-1} className="truncate font-display text-xl font-semibold text-ink outline-none">
+                <p className="eyebrow text-gold" translate="no">Centro Liderar · Diamante Business</p>
+                <h1 ref={tituloRef} tabIndex={-1} className="truncate font-display text-2xl font-semibold text-ink outline-none">
                   {nomePagina(rota.pagina)}
                 </h1>
               </div>

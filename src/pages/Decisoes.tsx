@@ -141,7 +141,7 @@ function DialogDecisao({ decisao, onFechar, onConcluir }: { decisao: Reg | null;
 
 function DialogPauta({ decisoes, onFechar }: { decisoes: Reg[]; onFechar: () => void }) {
   const { valores, campo } = useValores({ titulo: 'Reunião de decisões pendentes', data: hojeSP(), horario: '', local: '', incluirDecididas: false })
-  const html = () => montarPauta(decisoes, valores, 'Diamante Business | Gestão da Jornada')
+  const html = () => montarPauta(decisoes, valores, 'Diamante Business · Centro Liderar')
   const abertas = decisoes.filter((d) => d.situacao !== 'decidida').length
   const baixar = () => {
     const url = URL.createObjectURL(new Blob(['\ufeff' + html()], { type: 'application/msword' }))

@@ -178,7 +178,7 @@ export function SaldoMentorias({ tipoId }: { tipoId?: string }) {
     <div className="space-y-4">
       {tipos.map((t) => (
         <section key={t.chave} className="card p-4" aria-labelledby={`tipo-${t.chave}`}>
-          <h2 id={`tipo-${t.chave}`} className="font-display flex items-center gap-2 text-lg font-semibold">
+          <h2 id={`tipo-${t.chave}`} className="flex items-center gap-2 text-lg font-semibold">
             <CalendarDays className="size-5 text-gold" aria-hidden /> {t.nome}
           </h2>
           <dl className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -190,7 +190,7 @@ export function SaldoMentorias({ tipoId }: { tipoId?: string }) {
             ].map(([r, v], i) => (
               <div key={r as string} className={cx('rounded-[var(--radius-control)] border px-3 py-2', i === 3 && Number(v) > 0 ? 'border-brand-500/40 bg-brand-50/50' : 'border-line')}>
                 <dt className="text-xs text-ink-muted">{r}</dt>
-                <dd className="font-display text-2xl font-semibold tabular-nums text-ink">{v as number}</dd>
+                <dd className="text-2xl font-semibold tabular-nums text-ink">{v as number}</dd>
               </div>
             ))}
           </dl>

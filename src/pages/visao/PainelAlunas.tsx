@@ -25,7 +25,7 @@ export function PainelAlunas({ painel }: { painel: Painel }) {
         const corpo = (
           <>
             <p className="eyebrow">{k.titulo}</p>
-            <p className={cx('mt-1 font-display text-3xl font-semibold', k.tom === 'alerta' ? 'text-warning' : 'text-brand-700')}>{k.valor}</p>
+            <p className={cx('mt-1 text-3xl font-semibold', k.tom === 'alerta' ? 'text-warning' : 'text-brand-700')}>{k.valor}</p>
             <p className="text-xs text-ink-muted">{k.ajuda}</p>
           </>
         )

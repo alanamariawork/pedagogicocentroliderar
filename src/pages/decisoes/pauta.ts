@@ -46,18 +46,18 @@ export function montarPauta(decisoes: Reg[], o: OpcoesPauta, sistema: string): s
   return `<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(o.titulo)}</title>
 <style>
-  body { font-family: Calibri, Arial, sans-serif; color: #2a1a1f; max-width: 720px; margin: 24px auto; padding: 0 16px; font-size: 11pt; line-height: 1.4; }
-  h1 { font-size: 18pt; color: #6b1d33; margin: 0 0 4px; }
-  h2 { font-size: 13pt; color: #6b1d33; border-bottom: 1px solid #c9a24a; padding-bottom: 2px; margin-top: 22px; }
+  body { font-family: Inter, Calibri, Arial, sans-serif; color: #2c2522; max-width: 720px; margin: 24px auto; padding: 0 16px; font-size: 11pt; line-height: 1.4; }
+  h1 { font-family: "Playfair Display", Georgia, serif; font-size: 18pt; color: #522131; margin: 0 0 4px; }
+  h2 { font-size: 13pt; color: #522131; border-bottom: 1px solid #a07a4f; padding-bottom: 2px; margin-top: 22px; }
   h3 { font-size: 11.5pt; margin: 14px 0 6px; }
   .meta td { padding: 2px 12px 2px 0; }
   table { border-collapse: collapse; width: 100%; }
-  .item table th { text-align: left; width: 32%; font-weight: normal; color: #6b5a60; padding: 3px 8px 3px 0; vertical-align: top; }
+  .item table th { text-align: left; width: 32%; font-weight: normal; color: #574d47; padding: 3px 8px 3px 0; vertical-align: top; }
   .item table td { padding: 3px 0; }
   td.linha { border-bottom: 1px solid #999; height: 18px; }
   .item { page-break-inside: avoid; }
   li { margin-bottom: 6px; }
-  .rodape { margin-top: 28px; font-size: 9pt; color: #8a7a80; }
+  .rodape { margin-top: 28px; font-size: 9pt; color: #675c55; }
   @media print { body { margin: 0; } }
 </style></head>
 <body>

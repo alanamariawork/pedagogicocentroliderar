@@ -163,7 +163,7 @@ export function Comentarios({ muralId, lista, podeInteragir, modo, onMudou }: { 
 
   return (
     <section className="card space-y-4 p-5" aria-labelledby={`coment-${muralId}`}>
-      <h2 id={`coment-${muralId}`} className="flex items-center gap-2 font-display text-base font-semibold">
+      <h2 id={`coment-${muralId}`} className="flex items-center gap-2 text-base font-semibold">
         <MessageCircle className="size-5 text-gold" aria-hidden /> Comentários ({ativos})
       </h2>
       {modo === 'aluna' && podeInteragir && (

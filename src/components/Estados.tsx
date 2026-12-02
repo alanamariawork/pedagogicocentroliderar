@@ -71,7 +71,7 @@ export function Secao({ titulo, acao, children, descricao }: { titulo: ReactNode
     <section className="card">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3">
         <div>
-          <h2 className="font-display text-base font-semibold text-ink">{titulo}</h2>
+          <h2 className="text-base font-semibold text-ink">{titulo}</h2>
           {descricao && <p className="mt-0.5 text-xs text-ink-muted">{descricao}</p>}
         </div>
         {acao}

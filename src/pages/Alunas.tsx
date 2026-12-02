@@ -158,7 +158,7 @@ export function Alunas() {
               className={cx('card p-3 text-left transition-colors hover:bg-brand-50/60', ativo && 'ring-2 ring-brand-500')}
             >
               <span className="eyebrow block">{k.titulo}</span>
-              <span className={cx('font-display text-2xl font-semibold tabular-nums', n && k.tom === 'perigo' ? 'text-danger' : n && k.tom === 'alerta' ? 'text-warning' : 'text-brand-700')}>{n}</span>
+              <span className={cx('text-2xl font-semibold tabular-nums', n && k.tom === 'perigo' ? 'text-danger' : n && k.tom === 'alerta' ? 'text-warning' : 'text-brand-700')}>{n}</span>
             </button>
           )
         })}

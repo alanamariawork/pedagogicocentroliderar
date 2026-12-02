@@ -118,7 +118,7 @@ function FormArea({ versao, area, salva, onSalvo }: { versao: VersaoDiagnostico;
   return (
     <form onSubmit={salvar} className="card space-y-4 p-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="font-display text-lg font-semibold">
+        <h2 className="text-lg font-semibold">
           {def.nome} <span className="text-sm font-normal text-ink-muted">· {versao === 'inicio' ? 'início do ciclo' : 'fim do ciclo'}</span>
         </h2>
         <p className="text-xs text-ink-muted">{salva ? `Salvo em ${formatarCarimbo(salva.atualizado_em)}` : 'Ainda não preenchida'}</p>
@@ -160,7 +160,7 @@ function Metas({ metas, onMudou }: { metas: Reg[]; onMudou: () => void }) {
     <section className="card p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="font-display flex items-center gap-2 text-lg font-semibold">
+          <h2 className="flex items-center gap-2 text-lg font-semibold">
             <Target className="size-5 text-gold" aria-hidden /> Minhas metas
           </h2>
           <p className="text-xs text-ink-muted">Cada meta tem o valor de início, o alvo e o valor atual. Elas aparecem nos seus indicadores, no Início.</p>
@@ -263,7 +263,7 @@ function Comparar({ resposta, metas }: { resposta: (v: VersaoDiagnostico, a: str
     <div className="space-y-4">
       {AREAS_DIAGNOSTICO.map((a) => (
         <section key={a.id} className="card p-4">
-          <h2 className="font-display text-base font-semibold">{a.nome}</h2>
+          <h2 className="text-base font-semibold">{a.nome}</h2>
           <div className="mt-2 space-y-3">
             {a.perguntas.map((p) => (
               <div key={p.id}>
@@ -273,7 +273,7 @@ function Comparar({ resposta, metas }: { resposta: (v: VersaoDiagnostico, a: str
                     const texto = resposta(v, a.id)?.conteudo?.[p.id] as string | undefined
                     return (
                       <div key={v} className="rounded-[var(--radius-control)] bg-surface-muted px-3 py-2 text-sm">
-                        <p className="text-[11px] font-medium tracking-wide text-ink-muted uppercase">{v === 'inicio' ? 'Início' : 'Fim'}</p>
+                        <p className="text-2xs font-medium tracking-wide text-ink-muted uppercase">{v === 'inicio' ? 'Início' : 'Fim'}</p>
                         <p className={cx('whitespace-pre-line', !texto && 'text-ink-muted')}>{texto || 'Sem resposta'}</p>
                       </div>
                     )
@@ -285,7 +285,7 @@ function Comparar({ resposta, metas }: { resposta: (v: VersaoDiagnostico, a: str
         </section>
       ))}
       <section className="card p-4">
-        <h2 className="font-display text-base font-semibold">Metas: início x agora</h2>
+        <h2 className="text-base font-semibold">Metas: início x agora</h2>
         {metas.length === 0 ? (
           <p className="mt-2 text-sm text-ink-muted">Nenhuma meta definida.</p>
         ) : (
